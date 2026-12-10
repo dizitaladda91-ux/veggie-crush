@@ -9,7 +9,8 @@ const DEFAULT_AUTH = {
   loading: false,
   isAuthModalOpen: false,
   authModalTab: "login",
-  authSessionId: null,
+  setAuthModalTab: () => {},
+  authSessionId: 0,
   openAuthModal: () => {},
   closeAuthModal: () => {},
   login: async () => {},
@@ -23,7 +24,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState("login");
-  const [authSessionId, setAuthSessionId] = useState(null);
+  const [authSessionId, setAuthSessionId] = useState(0);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -46,7 +47,8 @@ export function AuthProvider({ children }) {
   }, [refreshUser]);
 
   const openAuthModal = useCallback((tab = "login") => {
-    setAuthModalTab(tab);
+    setAuthModalTab(typeof tab === "string" ? tab : "login");
+    setAuthSessionId((prev) => prev + 1);
     setIsAuthModalOpen(true);
   }, []);
 
@@ -54,7 +56,7 @@ export function AuthProvider({ children }) {
     setIsAuthModalOpen(false);
   }, []);
 
-  const login = useCallback(async (email, password) => {
+  const login = useCallback(async (email, password, options = {}) => {
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -67,11 +69,13 @@ export function AuthProvider({ children }) {
     }
 
     setUser(data.user);
-    closeAuthModal();
+    if (options.closeModal !== false) {
+      closeAuthModal();
+    }
     return data.user;
   }, [closeAuthModal]);
 
-  const register = useCallback(async (formData) => {
+  const register = useCallback(async (formData, options = {}) => {
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -84,7 +88,9 @@ export function AuthProvider({ children }) {
     }
 
     setUser(data.user);
-    closeAuthModal();
+    if (options.closeModal !== false) {
+      closeAuthModal();
+    }
     return data.user;
   }, [closeAuthModal]);
 
@@ -102,6 +108,7 @@ export function AuthProvider({ children }) {
       loading,
       isAuthModalOpen,
       authModalTab,
+      setAuthModalTab,
       authSessionId,
       openAuthModal,
       closeAuthModal,

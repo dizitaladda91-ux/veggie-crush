@@ -352,7 +352,7 @@ export default function CheckoutPage() {
                       </label>
                       <label className="block text-xs font-bold text-[#465342]">
                         Mobile number *
-                        <input autoComplete="tel" required type="tel" pattern="[0-9+() -]{7,20}" name="phone" value={formData.phone || user?.phone || ""} onChange={handleChange} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3.5 py-3 text-sm font-normal text-[#1E3821] outline-none focus:border-[#6FAE3E] focus:ring-2 focus:ring-[#6FAE3E22]" placeholder="For delivery updates" />
+                        <input autoComplete="tel" required type="tel" pattern="[0-9+\(\) \-]{7,20}" name="phone" value={formData.phone || user?.phone || ""} onChange={handleChange} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3.5 py-3 text-sm font-normal text-[#1E3821] outline-none focus:border-[#6FAE3E] focus:ring-2 focus:ring-[#6FAE3E22]" placeholder="For delivery updates" />
                       </label>
                     </div>
                     <label className="block text-xs font-bold text-[#465342]">

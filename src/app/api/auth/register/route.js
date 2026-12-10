@@ -82,9 +82,23 @@ export async function POST(request) {
     return response;
   } catch (error) {
     console.error("Registration error:", error);
+    if (error?.code === "P2002") {
+      return NextResponse.json(
+        { error: "An account with this email already exists." },
+        { status: 409 }
+      );
+    }
+    const isDbUnreachable =
+      error?.name === "PrismaClientInitializationError" ||
+      String(error?.message || "").includes("Server selection timeout") ||
+      String(error?.message || "").includes("ECONNREFUSED");
     return NextResponse.json(
-      { error: "Could not create account. Please try again." },
-      { status: 500 }
+      {
+        error: isDbUnreachable
+          ? "Database connection unavailable. Please check DATABASE_URL and MongoDB network access."
+          : "Could not create account. Please try again.",
+      },
+      { status: isDbUnreachable ? 503 : 500 }
     );
   }
 }

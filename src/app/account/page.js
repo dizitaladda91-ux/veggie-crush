@@ -168,7 +168,7 @@ function ProfileDetailsForm({ user, onSaved, refreshUser }) {
           <span className="mt-1.5 block text-[11px] font-normal text-[#879080]">Your account email is used for sign-in and can&apos;t be changed here.</span>
         </label>
         <label className="block text-xs font-bold text-[#465342]">Phone number
-          <input type="tel" pattern="[0-9+() -]{7,20}" autoComplete="tel" value={profileForm.phone} onChange={(event) => setProfileForm((current) => ({ ...current, phone: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3.5 py-3 text-sm font-normal text-[#1E3821] outline-none focus:border-[#6FAE3E] focus:ring-2 focus:ring-[#6FAE3E22]" placeholder="Add a contact number" />
+          <input type="tel" pattern="[0-9+\(\) \-]{7,20}" autoComplete="tel" value={profileForm.phone} onChange={(event) => setProfileForm((current) => ({ ...current, phone: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3.5 py-3 text-sm font-normal text-[#1E3821] outline-none focus:border-[#6FAE3E] focus:ring-2 focus:ring-[#6FAE3E22]" placeholder="Add a contact number" />
         </label>
         <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-[#1E4620] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#2C5F31] disabled:opacity-50">
           <Check size={16} />
@@ -632,7 +632,7 @@ export default function AccountPage() {
                             <input required minLength={2} value={addressForm.fullName} onChange={(event) => setAddressForm((current) => ({ ...current, fullName: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-[#6FAE3E]" />
                           </label>
                           <label className="text-xs font-bold text-[#465342]">Phone *
-                            <input required type="tel" pattern="[0-9+() -]{7,20}" value={addressForm.phone} onChange={(event) => setAddressForm((current) => ({ ...current, phone: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-[#6FAE3E]" />
+                            <input required type="tel" pattern="[0-9+\(\) \-]{7,20}" value={addressForm.phone} onChange={(event) => setAddressForm((current) => ({ ...current, phone: event.target.value }))} className="mt-1.5 w-full rounded-xl border border-[#DDE3D9] bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-[#6FAE3E]" />
                           </label>
                         </div>
                         <label className="block text-xs font-bold text-[#465342]">Street address *

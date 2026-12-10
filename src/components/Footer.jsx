@@ -152,7 +152,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body text-brand-cream/70">
-          <p>© {currentYear} Pure VeggieCrush™. All rights reserved. Registered Indian Trademark.</p>
+          <p suppressHydrationWarning>© {currentYear} Pure VeggieCrush™. All rights reserved. Registered Indian Trademark.</p>
           <div className="flex items-center gap-6">
             <span>NPOP Organic Certified</span>
             <span>FSSAI Central Compliant</span>
