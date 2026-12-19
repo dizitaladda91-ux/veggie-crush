@@ -3,7 +3,7 @@
 import { MessageSquare } from "lucide-react";
 
 export default function WhatsAppButton({
-  phoneNumber = "919876543210",
+  phoneNumber = "9987427114",
   message = "Hello Pure VeggieCrush! I would like to order fresh farm crushes.",
 }) {
   const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

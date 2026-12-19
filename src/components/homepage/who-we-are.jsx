@@ -25,14 +25,14 @@ export default function WhoWeAre() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-heading font-bold tracking-widest uppercase mb-3 text-[#1B5E14] bg-[#FFFBF2] border border-[#F7941D]/35">
-            <Sprout size={13} className="text-[#2E8B1F]" />
-            <span>01 · Who We Are</span>
+            <Sprout size={25} className="text-[#2E8B1F]" />
+            <span>Who We Are</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#1B5E14] leading-tight">
             Born From Clean Soil, Grown For <span className="text-[#B00D0D]">Honest Nutrition</span>
           </h2>
           <p className="text-sm sm:text-base font-body text-[#3B4D3C] mt-4 leading-relaxed">
-            Pure VeggieCrush is India&apos;s direct-from-farm superfood brand. We replace chemically sprayed, stale store produce with 100% pure dehydrated vegetable and ancient herb powders in sustainable 200g glass jars.
+            Pure VeggieCrush is wellness &amp Nurtrion Brand . We provide superfoods in ready -to -eat Powderforms direct-from-farm to your Home . We replace chemically sprayed, stale store produce with 100% pure dehydrated vegetable and ancient herb powders in sustainable 200g glass jars.
           </p>
         </div>
 
